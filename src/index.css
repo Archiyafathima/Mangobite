@@ -1,0 +1,414 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   THEME COLOR VARIABLES
+   Usage anywhere in your app:
+   - bg: bg-primary, bg-secondary
+   - text: text-primary, text-secondary
+   - border: border-primary, border-secondary
+   ============================================= */
+:root {
+  --color-primary: #FFD700;
+  /* Yellow  */
+  --color-secondary: #1d4ed8;
+  /* Blue    */
+  --color-black: #000000;
+  /* Black   */
+  --color-white: #ffffff;
+  /* White   */
+
+  --color-primary-hover: #e6c200;
+  /* Darker Yellow */
+  --color-secondary-hover: #1e40af;
+  /* Darker Blue   */
+
+  --color-primary-tint: rgba(255, 215, 0, 0.1);
+  --color-secondary-tint: rgba(29, 78, 216, 0.1);
+  --color-primary-border: rgba(255, 215, 0, 0.3);
+  --color-secondary-border: rgba(29, 78, 216, 0.3);
+}
+
+/* =============================================
+   TAILWIND UTILITY CLASSES
+   Use directly in className=""
+   ============================================= */
+@layer utilities {
+
+  /* --- Background --- */
+  .bg-primary {
+    background-color: var(--color-primary) !important;
+  }
+
+  .bg-secondary {
+    background-color: var(--color-secondary) !important;
+  }
+
+  /* --- Text --- */
+  .text-primary {
+    color: var(--color-primary) !important;
+  }
+
+  .text-secondary {
+    color: var(--color-secondary) !important;
+  }
+
+  /* --- Border --- */
+  .border-primary {
+    border-color: var(--color-primary) !important;
+  }
+
+  .border-secondary {
+    border-color: var(--color-secondary) !important;
+  }
+
+  /* --- Hover states --- */
+  .hover\:bg-primary:hover {
+    background-color: var(--color-primary-hover) !important;
+  }
+
+  .hover\:bg-secondary:hover {
+    background-color: var(--color-secondary-hover) !important;
+  }
+
+  .hover\:text-primary:hover {
+    color: var(--color-primary) !important;
+  }
+
+  .hover\:text-secondary:hover {
+    color: var(--color-secondary) !important;
+  }
+
+  .hover\:border-primary:hover {
+    border-color: var(--color-primary) !important;
+  }
+
+  .hover\:border-secondary:hover {
+    border-color: var(--color-secondary) !important;
+  }
+
+  /* --- Glass --- */
+  .glass {
+    background: rgba(0, 0, 0, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+  }
+
+  .glass-card {
+    background: rgba(0, 0, 0, 0.02);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    background: var(--color-primary-tint);
+    transform: translateY(-5px);
+    border: 1px solid var(--color-primary-border);
+    box-shadow: 0 10px 40px -10px rgba(255, 215, 0, 0.25);
+  }
+
+  /* --- Gradient text --- */
+  .text-gradient {
+    background: linear-gradient(to right, var(--color-black), var(--color-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-blue {
+    background: linear-gradient(to right, var(--color-secondary), var(--color-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* --- Scrollbar hide --- */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* =============================================
+   GLOBAL BASE
+   ============================================= */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-white);
+  /* White background */
+  color: var(--color-black);
+  /* Black text       */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* =============================================
+   Z-INDEX FIXES
+   ============================================= */
+.carousel-container,
+.swiper-container,
+.slick-slider {
+  position: relative;
+  z-index: 1 !important;
+}
+
+.mega-menu {
+  position: absolute;
+  z-index: 9999 !important;
+}
+
+/* =============================================
+   CUSTOM SCROLLBAR
+   ============================================= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-black);
+  border-radius: 8px;
+  border: 2px solid #f5f5f5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+  /* Yellow on hover */
+}
+
+/* =============================================
+   TRANSITIONS
+   ============================================= */
+button,
+a {
+  transition: all 0.3s ease;
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+
+  25% {
+    transform: translateY(-20px) translateX(10px) scale(1.1);
+  }
+
+  50% {
+    transform: translateY(-40px) translateX(-10px) scale(1.05);
+  }
+
+  75% {
+    transform: translateY(-20px) translateX(15px) scale(1.15);
+  }
+}
+
+@keyframes float-slow {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-30px) rotate(5deg);
+  }
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateX(200px) rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg) translateX(200px) rotate(-360deg);
+  }
+}
+
+@keyframes bounce-slow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up-delay {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-float {
+  animation: float 15s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-orbit {
+  animation: orbit 8s linear infinite;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 3s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.8s ease-out forwards;
+}
+
+.animate-slide-up-delay {
+  animation: slide-up-delay 1s ease-out 0.3s forwards;
+  opacity: 0;
+}
+
+/* =============================================
+   UPLOAD BOX
+   ============================================= */
+.upload-box {
+  @apply h-32 border-2 border-dashed rounded-md flex flex-col items-center justify-center cursor-pointer text-gray-500;
+  border-color: var(--color-black);
+}
+
+.upload-box:hover {
+  border-color: var(--color-primary);
+}
+
+/* =============================================
+   ANT DESIGN TABLE
+   ============================================= */
+.ant-table-custom {
+  font-weight: 600;
+}
+
+.ant-table-custom .ant-table-thead>tr>th {
+  background-color: var(--color-black) !important;
+  color: var(--color-primary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-primary);
+}
+
+.custom-pagination .ant-table-thead>tr>th {
+  background-color: var(--color-black) !important;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* =============================================
+   ANT DESIGN PAGINATION
+   ============================================= */
+.custom-pagination .ant-pagination-item {
+  border-radius: 6px;
+}
+
+.custom-pagination .ant-pagination-item-active {
+  background: var(--color-primary) !important;
+  border-color: var(--color-black);
+}
+
+.custom-pagination .ant-pagination-item-active a {
+  color: var(--color-black);
+  font-weight: 600;
+}
+
+.custom-pagination .ant-pagination-item:hover {
+  border-color: var(--color-primary);
+}
+
+.custom-pagination .ant-pagination-prev,
+.custom-pagination .ant-pagination-next {
+  display: none;
+}
+
+/* =============================================
+   ANT DESIGN MENU
+   ============================================= */
+.ant-menu-item-selected {
+  background: var(--color-primary) !important;
+  color: var(--color-black) !important;
+  font-weight: 600;
+}
+
+.ant-menu-inline,
+.ant-menu-vertical {
+  border-inline-end: none !important;
+}
+
+.ant-menu-submenu-selected>.ant-menu-submenu-title {
+  color: var(--color-primary) !important;
+}
